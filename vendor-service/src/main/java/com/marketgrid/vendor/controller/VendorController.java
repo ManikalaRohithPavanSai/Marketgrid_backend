@@ -1,0 +1,6 @@
+package com.marketgrid.vendor.controller;
+import com.marketgrid.vendor.entity.Vendor;import com.marketgrid.vendor.repository.VendorRepository;import jakarta.servlet.http.HttpServletRequest;import org.springframework.http.*;import org.springframework.web.bind.annotation.*;import java.util.Map;
+@RestController @RequestMapping("/api/vendors") public class VendorController{private final VendorRepository repo;public VendorController(VendorRepository r){repo=r;}
+@PostMapping public ResponseEntity<?> create(@RequestBody Vendor v){if(repo.findByEmail(v.getEmail()).isPresent())return ResponseEntity.badRequest().body(Map.of("message","Vendor email exists"));return ResponseEntity.ok(repo.save(v));}
+@GetMapping public Object all(){return repo.findAll();}@GetMapping("/{id}")public ResponseEntity<?> one(@PathVariable Long id){return repo.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());}
+@PutMapping("/{id}")public ResponseEntity<?> update(@PathVariable Long id,@RequestBody Vendor in){return repo.findById(id).map(v->{v.setName(in.getName());v.setContactNumber(in.getContactNumber());return ResponseEntity.ok(repo.save(v));}).orElse(ResponseEntity.notFound().build());}}

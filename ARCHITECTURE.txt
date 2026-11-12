@@ -1,0 +1,9 @@
+Client -> API Gateway -> Eureka -> microservices
+User Service: registration/login/JWT
+Vendor Service: vendor CRUD
+Product Service: vendor-scoped products and inventory
+Order Service: combined orders; OpenFeign calls Product Service to reserve stock
+Payment Service: order payment capture and status tracking
+PostgreSQL: marketgrid database
+
+For college/demo simplicity all services use one PostgreSQL database. Production systems normally use database-per-service plus Saga/outbox for distributed order consistency.

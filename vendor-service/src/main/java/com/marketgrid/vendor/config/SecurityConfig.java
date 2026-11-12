@@ -1,0 +1,3 @@
+package com.marketgrid.vendor.config;
+import com.marketgrid.vendor.security.JwtFilter;import org.springframework.context.annotation.*;import org.springframework.security.config.annotation.web.builders.HttpSecurity;import org.springframework.security.web.*;import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+@Configuration public class SecurityConfig{@Bean SecurityFilterChain f(HttpSecurity h,JwtFilter j)throws Exception{return h.csrf(c->c.disable()).authorizeHttpRequests(a->a.anyRequest().permitAll()).addFilterBefore(j,UsernamePasswordAuthenticationFilter.class).build();}}

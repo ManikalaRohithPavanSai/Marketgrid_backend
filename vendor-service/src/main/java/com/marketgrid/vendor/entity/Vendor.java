@@ -1,0 +1,4 @@
+package com.marketgrid.vendor.entity;
+import jakarta.persistence.*;import java.time.LocalDateTime;
+@Entity @Table(name="vendors") public class Vendor{@Id @GeneratedValue(strategy=GenerationType.IDENTITY)private Long vendorId;@Column(nullable=false)private String name;@Column(nullable=false,unique=true)private String email;private String contactNumber;private LocalDateTime createdAt=LocalDateTime.now();
+public Long getVendorId(){return vendorId;}public void setVendorId(Long x){vendorId=x;}public String getName(){return name;}public void setName(String x){name=x;}public String getEmail(){return email;}public void setEmail(String x){email=x;}public String getContactNumber(){return contactNumber;}public void setContactNumber(String x){contactNumber=x;}public LocalDateTime getCreatedAt(){return createdAt;}}
